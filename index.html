@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Fantasy II (NES) - Arquivo & Inspetor ROM</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        :root {
+            --ff-blue-dark: #000044;
+            --ff-blue-light: #0000aa;
+            --ff-border: #ffffff;
+            --ff-text: #ffffff;
+            --ff-gold: #f8d878;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #111;
+            color: var(--ff-text);
+            font-family: 'Press Start 2P', monospace;
+            line-height: 1.6;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Estilo clássico das caixas de diálogo do Final Fantasy */
+        .ff-box {
+            background: linear-gradient(180deg, var(--ff-blue-light) 0%, var(--ff-blue-dark) 100%);
+            border: 4px solid var(--ff-border);
+            border-radius: 8px;
+            box-shadow: 0 0 0 4px #000, 0 8px 20px rgba(0,0,0,0.8);
+            padding: 20px;
+            margin-bottom: 24px;
+            width: 100%;
+            max-width: 960px;
+        }
+
+        header {
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--ff-gold);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px #000;
+        }
+
+        header p {
+            font-size: 0.7rem;
+            color: #ccc;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 960px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cover-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .cover-frame {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: #000;
+            border: 3px solid var(--ff-gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .cover-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cover-placeholder {
+            font-size: 0.65rem;
+            padding: 15px;
+            color: #888;
+        }
+
+        .btn {
+            background: #000;
+            color: var(--ff-text);
+            border: 2px solid var(--ff-border);
+            padding: 10px 14px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            background: var(--ff-gold);
+            color: #000;
+            border-color: #000;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        h2 {
+            font-size: 0.9rem;
+            color: var(--ff-gold);
+            margin-bottom: 15px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 8px;
+        }
+
+        .stats-list {
+            list-style: none;
+            font-size: 0.7rem;
+        }
+
+        .stats-list li {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stats-list span.value {
+            color: var(--ff-gold);
+        }
+
+        .rom-strings {
+            background: #000;
+            border: 2px solid #555;
+            padding: 15px;
+            font-size: 0.65rem;
+            height: 220px;
+            overflow-y: auto;
+            color: #78f878;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .hex-viewer {
+            font-family: monospace;
+            font-size: 0.85rem;
+            background: #050505;
+            color: #00ffcc;
+            padding: 15px;
+            border: 2px solid #444;
+            height: 250px;
+            overflow-y: auto;
+            white-space: pre;
+        }
+
+        .tag {
+            background: #222;
+            border: 1px solid var(--ff-gold);
+            color: var(--ff-gold);
+            padding: 3px 6px;
+            font-size: 0.6rem;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="ff-box">
+        <h1>FINAL FANTASY II</h1>
+        <p>ARQUIVO DE CARTUCHO NES & INSPETOR BINÁRIO</p>
+    </header>
+
+    <div class="grid-container">
+        <!-- Coluna da Imagem (Finalfantasy2.jpeg) -->
+        <aside class="ff-box cover-section">
+            <h2>ARTE DA CAPA</h2>
+            <div class="cover-frame" id="coverContainer">
+                <!-- Tenta carregar Finalfantasy2.jpeg se estiver na mesma pasta -->
+                <img src="Finalfantasy2.jpeg" alt="Capa Final Fantasy 2" 
+                     onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='block';">
+                <div id="imgFallback" class="cover-placeholder" style="display:none;">
+                    Arquivo <strong>Finalfantasy2.jpeg</strong> não encontrado na pasta.<br><br>
+                    Use o botão abaixo para selecionar a imagem.
+                </div>
+            </div>
+            <label class="btn">
+                CARREGAR JPEG
+                <input type="file" id="imageInput" accept="image/*">
+            </label>
+        </aside>
+
+        <!-- Coluna de Dados da ROM -->
+        <main>
+            <section class="ff-box">
+                <h2>DADOS DO CARTUCHO</h2>
+                <ul class="stats-list">
+                    <li><span>CABEÇALHO INTERNO:</span> <span class="value" id="romHeader">FINAL FANTASY 2</span></li>
+                    <li><span>PLATAFORMA:</span> <span class="value">NINTENDO (NES)</span></li>
+                    <li><span>TAMANHO DO ARQUIVO:</span> <span class="value" id="romSize">~256 KB (2 Mbit)</span></li>
+                    <li><span>STATUS:</span> <span class="value" id="romStatus">DADOS EXTRAÍDOS</span></li>
+                </ul>
+                <label class="btn">
+                    CARREGAR ARQUIVO ROM (.NES / BIN)
+                    <input type="file" id="romInput">
+                </label>
+            </section>
+
+            <section class="ff-box">
+                <h2>STRINGS EXTRAÍDAS DA ROM</h2>
+                <div style="margin-bottom: 10px;">
+                    <span class="tag">MENUS</span>
+                    <span class="tag">ITENS</span>
+                    <span class="tag">BATALHA</span>
+                </div>
+                <div class="rom-strings" id="stringsOutput">
