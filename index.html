@@ -57,7 +57,7 @@
             perspective: 1000px;
         }
 
-        /* Cartucho 3D */
+        /* Cartucho 3D Super Nintendo (Modelo USA) */
         .cartridge-wrapper {
             width: 100%;
             padding: 24px 14px 16px 14px;
@@ -381,7 +381,7 @@
 
     <div id="game-card">
 
-        <!-- Cartucho -->
+        <!-- Cartucho Super Nintendo -->
         <div class="cartridge-wrapper" id="cartridge3d">
             <div class="snes-cart">
                 <div class="snes-wing left">
@@ -420,7 +420,7 @@
 
             <div class="meta-info">
                 <span>🎮 1 Jogador</span>
-                <span>🕹️ NES</span>
+                <span>🕹️ Super Nintendo</span>
                 <span>⚔️ RPG Clássico</span>
             </div>
 
@@ -478,14 +478,14 @@
         });
 
         /* Configuração dos ficheiros do repositório */
-        const ROM_FILE = 'FINAL FANTASY 2';
+        const ROM_FILE = 'Final Fantasy II (USA) (Rev 1).sfc';
 
         const CDN_BASES = [
             'https://cdn.emulatorjs.org/stable/data/',
             'https://cdn.emulatorjs.org/latest/data/'
         ];
 
-        function launchEmulator(coreName = 'fceumm', cdnIndex = 0) {
+        function launchEmulator(coreName = 'snes9x', cdnIndex = 0) {
             document.getElementById('header-bar').style.display = 'none';
             document.getElementById('game-card').style.display = 'none';
 
@@ -509,7 +509,7 @@
             window.EJS_color = '#e74c3c';
             window.EJS_startOnLoaded = true;
             window.EJS_pathtodata = CDN_BASES[cdnIndex] || CDN_BASES[0];
-            window.EJS_gameUrl = encodeURI(ROM_FILE);
+            window.EJS_gameUrl = './' + encodeURI(ROM_FILE);
 
             const script = document.createElement('script');
             script.id = 'ejs-loader-script';
@@ -526,7 +526,7 @@
         }
 
         document.getElementById('play-btn').addEventListener('click', function() {
-            launchEmulator('fceumm', 0);
+            launchEmulator('snes9x', 0);
         });
     </script>
 
